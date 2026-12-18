@@ -1,0 +1,13 @@
+{
+  "displayName": "Patreon TV",
+  "slug": "PatreonTV",
+  "version": "1.0.0",
+  "appId": "PaTvApp001.Player",
+  "packageId": "PaTvApp001",
+  "minTizen": "6.5",
+  "accent": "#FD977B",
+  "completionText": "Spusťte Patreon TV. Zvolte Přidat podcast, zadejte osobní RSS odkaz ze svého členství na Patreonu a vyberte epizodu. Přihlášení a členství spravujete na oficiálním webu.",
+  "widgetSha256": "7AD516EEF6AFD62B7A7B50CD8BBA1504133B16C4DED7D21B42CD395E167CDBDB",
+  "authorCertificateSha256": "86659B8763F4A3B643386E741B7D00A9E21FB94F6FE7BF871672831BD7C758FF",
+  "completionTextEn": "Launch Patreon TV. Choose Add podcast, enter the personal RSS link from your Patreon membership and select an episode. Use the official website for sign-in and memberships."
+}

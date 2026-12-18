@@ -1,0 +1,7 @@
+app.js
+config.xml
+icon.png
+index.html
+rss.js
+strings.js
+style.css

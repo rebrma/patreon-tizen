@@ -53,10 +53,18 @@
     if(url){img.decoding='async';img.src=url;}else img.removeAttribute('src');}
   function staticText(){
     document.documentElement.lang=Texts.lang;
-    const ids={library:'library',web:'web',lang:'language',back:'back',homeTitle:'home',empty:'empty',add:'add',addTitle:'add',hint:'hint',urlLabel:'rss',save:'save',webTitle:'website',webHint:'webHint',refresh:'refresh',remove:'remove',prev:'previous',next:'next',restart:'restart',episodeWeb:'episodeWeb',keep:'keep',forget:'remove'};
+    const ids={library:'library',web:'web',lang:'language',account:'account',back:'back',homeTitle:'home',empty:'empty',add:'add',addTitle:'add',hint:'hint',urlLabel:'rss',save:'save',webTitle:'website',webHint:'webHint',refresh:'refresh',remove:'remove',prev:'previous',next:'next',restart:'restart',episodeWeb:'episodeWeb',keep:'keep',forget:'remove'};
     Object.keys(ids).forEach(id=>{el(id).textContent=t(ids[id]);});
     const web=el('webChoices');web.textContent='';
-    sites.forEach(([key,url])=>web.appendChild(button(t(key),()=>openWeb(url))));
+    sites.forEach(([key,url])=>web.appendChild(button(t(key),()=>visitPatreon(url))));
+    web.appendChild(button(t('browserSignIn'),()=>openWeb(sites[0][1])));
+  }
+  function visitPatreon(value){
+    const url=new URL(value);
+    if(url.protocol!=='https:'||!['www.patreon.com','patreon.com'].includes(url.host)||url.username||url.password)return;
+    // Leave the local document completely. The website handles its own sign-in.
+    // assign() keeps this page in history for devices that support Back navigation.
+    try{window.location.assign(url.href);}catch(_){status('webError');}
   }
   function openWeb(url){
     if(!Podcasts.patreon(url))return;
@@ -156,13 +164,13 @@
     if(view==='confirm'&&feed){episodes(0);el('remove').focus();return;}
     if(view==='confirm'&&active){openFeed(active);return;}home(active&&active.id);
   }
-  el('library').onclick=()=>home();el('web').onclick=website;el('add').onclick=()=>{el('save').disabled=false;connect();};
+  el('library').onclick=()=>home();el('web').onclick=website;el('account').onclick=website;el('add').onclick=()=>{el('save').disabled=false;connect();};
   el('refresh').onclick=()=>load(active,active.url,false);
   el('prev').onclick=()=>{if(page>0){page--;episodes(0);}};
   el('next').onclick=()=>{if(feed&&(page+1)*pageSize<feed.entries.length){page++;episodes(0);}};
   el('play').onclick=()=>start(false);el('restart').onclick=()=>start(true);
   el('minus').onclick=()=>seek(-15);el('plus').onclick=()=>seek(30);
-  el('episodeWeb').onclick=()=>{if(details&&details.web)openWeb(details.web);};
+  el('episodeWeb').onclick=()=>{if(details&&details.web)visitPatreon(details.web);};
   el('remove').onclick=()=>{screen('confirm');el('confirmTitle').textContent=t('confirm',{title:active.title||t('unnamed')});el('keep').focus();};
   el('keep').onclick=back;el('forget').onclick=()=>{
     const old=state.shows;state.shows=old.filter(s=>s!==active);

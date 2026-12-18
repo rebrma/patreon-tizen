@@ -1,12 +1,12 @@
 window.Texts=(function(){
   'use strict';
   const words={
-    library:['Podcasty','Podcasts'],web:['Na Patreonu ↗','On Patreon ↗'],language:['English','Čeština'],back:['← Zpět','← Back'],
+    library:['Podcasty','Podcasts'],web:['Patreon','Patreon'],language:['English','Čeština'],back:['← Zpět','← Back'],
     home:['Moje podcasty','My podcasts'],empty:['Přidej osobní RSS odkaz podcastu ze svého členství na Patreonu.','Add the personal podcast RSS link from your Patreon membership.'],
     add:['Přidat podcast','Add podcast'],save:['Načíst podcast','Load podcast'],rss:['Osobní RSS odkaz','Personal RSS link'],
     hint:['Na stránce tvůrce na Patreonu otevři Členství → Poslouchat v jiných podcastových aplikacích. Zkopírovaný odkaz zadej sem. Odkaz a pozice při přehrávání se ukládají jen v této TV.','On the creator’s Patreon page, open Membership → Listen in other podcast apps. Enter the link you copied. The link and your playback positions are saved on this TV.'],
-    website:['Na Patreonu','On Patreon'],webHint:['Přihlášení, videa a předplatné se otevírají na patreon.com v prohlížeči televize.','Sign-in, videos and memberships open on patreon.com in the TV browser.'],
-    signIn:['Přihlásit se ↗','Sign in ↗'],feed:['Moje příspěvky a videa ↗','My feed and videos ↗'],explore:['Objevit tvůrce ↗','Discover creators ↗'],memberships:['Správa členství ↗','Manage memberships ↗'],
+    website:['Na Patreonu','On Patreon'],webHint:['Patreon se otevře přímo v aplikaci. K podcastům se vrátíš tlačítkem Zpět, případně aplikaci ukonči a znovu spusť. Pokud přihlášení přes Google nebo jinou službu nefunguje, zvol prohlížeč TV.','Patreon opens in this app. To return to podcasts, press Back or close and reopen the app. If Google or another sign-in provider doesn’t work here, choose the TV browser.'],
+    account:['Přihlášení k Patreonu','Patreon sign-in'],signIn:['Přihlásit se v aplikaci','Sign in within the app'],browserSignIn:['Přihlásit se v prohlížeči TV ↗','Sign in using the TV browser ↗'],feed:['Moje příspěvky a videa','My feed and videos'],explore:['Objevit tvůrce','Discover creators'],memberships:['Správa členství','Manage memberships'],
     refresh:['Obnovit epizody','Refresh episodes'],remove:['Odebrat podcast','Remove podcast'],previous:['← Předchozí','← Previous'],next:['Další →','Next →'],
     episodes:['Epizody','Episodes'],none:['Tento kanál zatím neobsahuje zvukové epizody.','This feed has no audio episodes yet.'],
     play:['Přehrát','Play'],pause:['Pozastavit','Pause'],resume:['Pokračovat od {time}','Resume from {time}'],restart:['Od začátku','From the beginning'],episodeWeb:['Otevřít příspěvek ↗','Open post ↗'],
